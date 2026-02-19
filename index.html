@@ -1,279 +1,111 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calendarios 2026 | Aludium</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendarios</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f2f2f2;
+    }
 
-<style>
-:root{
-  --primary:#1e88e5;
-  --bg:#f4f6f9;
-  --card:#ffffff;
-  --text:#2d3748;
-}
+    header {
+      background-color: #1976d2;
+      color: white;
+      padding: 16px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
 
-body.dark{
-  --bg:#1a202c;
-  --card:#2d3748;
-  --text:#edf2f7;
-}
+    .container {
+      padding: 16px;
+    }
 
-*{box-sizing:border-box}
+    .card {
+      background-color: white;
+      margin-bottom: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: transform 0.1s;
+    }
 
-body{
-  margin:0;
-  font-family:'Inter',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  transition:.3s;
-}
+    .card:active {
+      transform: scale(0.97);
+    }
 
-header{
-  background:linear-gradient(90deg,#1565c0,#1e88e5);
-  color:white;
-  padding:25px;
-  text-align:center;
-}
+    .card a {
+      text-decoration: none;
+      color: #1976d2;
+      font-size: 18px;
+      font-weight: bold;
+      display: block;
+    }
 
-header h1{margin:0;font-size:24px}
-header p{margin:5px 0 0;font-size:14px;opacity:.9}
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-top: 4px;
+    }
 
-.topbar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  justify-content:center;
-  padding:20px;
-}
-
-input,select,button{
-  padding:10px;
-  border-radius:8px;
-  border:1px solid #ccc;
-  font-family:inherit;
-}
-
-button{
-  background:var(--primary);
-  color:white;
-  border:none;
-  cursor:pointer;
-}
-
-.container{
-  max-width:1200px;
-  margin:auto;
-  padding:20px;
-}
-
-.section{
-  margin-top:40px;
-  font-weight:600;
-  color:var(--primary);
-  font-size:18px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-  margin-top:15px;
-}
-
-.card{
-  background:var(--card);
-  padding:18px;
-  border-radius:14px;
-  box-shadow:0 4px 15px rgba(0,0,0,.08);
-  transition:.2s;
-}
-
-.card:hover{ transform:translateY(-5px); }
-
-.card h3{ margin:5px 0; font-size:15px; }
-
-.card small{ color:gray; }
-
-.actions{
-  margin-top:10px;
-  display:flex;
-  gap:8px;
-}
-
-.actions a{
-  flex:1;
-  text-align:center;
-  padding:6px;
-  font-size:12px;
-  border-radius:6px;
-  text-decoration:none;
-  color:white;
-}
-
-.view{background:#43a047}
-.download{background:#e53935}
-
-footer{
-  text-align:center;
-  padding:20px;
-  font-size:13px;
-  opacity:.7;
-}
-
-/* Modal */
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.6);
-  justify-content:center;
-  align-items:center;
-}
-
-.modal-content{
-  background:white;
-  width:95%;
-  height:95%;
-  border-radius:10px;
-  overflow:hidden;
-}
-
-.modal iframe{
-  width:100%;
-  height:100%;
-  border:none;
-}
-
-.close{
-  position:absolute;
-  top:20px;
-  right:30px;
-  font-size:28px;
-  color:white;
-  cursor:pointer;
-}
-</style>
+    .section {
+      margin-top: 24px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <h1>Calendarios 2026</h1>
-  <p>Portal interno de turnos - Aludium</p>
-</header>
+  <header>
+    Calendarios 2026 Aludium
+  </header>
 
-<div class="topbar">
-  <input type="text" id="search" placeholder="Buscar turno...">
-  <select id="filter">
-    <option value="all">Todos</option>
-    <option value="image">Imágenes</option>
-    <option value="pdf">PDF</option>
-  </select>
-  <button onclick="toggleDark()">Modo oscuro</button>
-</div>
+  <div class="container">
 
-<div class="container">
+    <div class="section">Turno 15T</div>
+    <div class="card"><a href="15t_a.jpg">15T A</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="15t_b.jpg">15T B</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="15t_c.jpg">15T C</a><div class="subtitle">Imagen</div></div>
 
-<!-- 15T -->
-<div class="section">Turno 15T</div>
-<div class="grid">
-<div class="card" data-type="image"><h3>15T A</h3><small>Imagen</small><div class="actions"><a href="15t_a.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="15t_a.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>15T B</h3><small>Imagen</small><div class="actions"><a href="15t_b.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="15t_b.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>15T C</h3><small>Imagen</small><div class="actions"><a href="15t_c.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="15t_c.jpg" class="download" download>Descargar</a></div></div>
-</div>
+    <div class="section">Turno 18T</div>
+    <div class="card"><a href="18t_1.jpg">18T 1</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="18t_2.jpg">18T 2</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="18t_3.jpg">18T 3</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="18t_4.jpg">18T 4</a><div class="subtitle">Imagen</div></div>
 
-<!-- 18T -->
-<div class="section">Turno 18T</div>
-<div class="grid">
-<div class="card" data-type="image"><h3>18T 1</h3><small>Imagen</small><div class="actions"><a href="18t_1.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="18t_1.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>18T 2</h3><small>Imagen</small><div class="actions"><a href="18t_2.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="18t_2.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>18T 3</h3><small>Imagen</small><div class="actions"><a href="18t_3.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="18t_3.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>18T 4</h3><small>Imagen</small><div class="actions"><a href="18t_4.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="18t_4.jpg" class="download" download>Descargar</a></div></div>
-</div>
+    <div class="section">Turno 21T</div>
+    <div class="card"><a href="21t_h.jpg">21T H</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="21t_i.jpg">21T I</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="21t_j.jpg">21T J</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="21t_k.jpg">21T K</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="21t_l.jpg">21T L</a><div class="subtitle">Imagen</div></div>
 
-<!-- 21T -->
-<div class="section">Turno 21T</div>
-<div class="grid">
-<div class="card" data-type="image"><h3>21T H</h3><small>Imagen</small><div class="actions"><a href="21t_h.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="21t_h.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>21T I</h3><small>Imagen</small><div class="actions"><a href="21t_i.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="21t_i.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>21T J</h3><small>Imagen</small><div class="actions"><a href="21t_j.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="21t_j.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>21T K</h3><small>Imagen</small><div class="actions"><a href="21t_k.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="21t_k.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>21T L</h3><small>Imagen</small><div class="actions"><a href="21t_l.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="21t_l.jpg" class="download" download>Descargar</a></div></div>
-</div>
+    <div class="section">Otros</div>
+    <div class="card"><a href="jf.jpg">Jornada Central</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="lab1.jpg">Calendario Lab 1</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="lab2.jpg">Calendario Lab 2</a><div class="subtitle">Imagen</div></div>
+    <div class="card"><a href="lab3.jpg">Calendario Lab 3</a><div class="subtitle">Imagen</div></div>
 
-<!-- Otros -->
-<div class="section">Otros</div>
-<div class="grid">
-<div class="card" data-type="image"><h3>Jornada Central</h3><small>Imagen</small><div class="actions"><a href="jf.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="jf.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>Calendario Lab 1</h3><small>Imagen</small><div class="actions"><a href="lab1.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="lab1.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>Calendario Lab 2</h3><small>Imagen</small><div class="actions"><a href="lab2.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="lab2.jpg" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="image"><h3>Calendario Lab 3</h3><small>Imagen</small><div class="actions"><a href="lab3.jpg" class="view" onclick="openModal(event,this.href)">Ver</a><a href="lab3.jpg" class="download" download>Descargar</a></div></div>
-</div>
-
-<!-- PDFs -->
-<div class="section">PDF Firmados</div>
-<div class="grid">
-<div class="card" data-type="pdf"><h3>21 Turnos</h3><small>PDF</small><div class="actions"><a href="21T.pdf" class="view" onclick="openModal(event,this.href)">Ver</a><a href="21T.pdf" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="pdf"><h3>18 Turnos</h3><small>PDF</small><div class="actions"><a href="18T.pdf" class="view" onclick="openModal(event,this.href)">Ver</a><a href="18T.pdf" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="pdf"><h3>15 Turnos</h3><small>PDF</small><div class="actions"><a href="15T.pdf" class="view" onclick="openModal(event,this.href)">Ver</a><a href="15T.pdf" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="pdf"><h3>10 Turnos</h3><small>PDF</small><div class="actions"><a href="10T.pdf" class="view" onclick="openModal(event,this.href)">Ver</a><a href="10T.pdf" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="pdf"><h3>Laboratorio</h3><small>PDF</small><div class="actions"><a href="Laboratorio.pdf" class="view" onclick="openModal(event,this.href)">Ver</a><a href="Laboratorio.pdf" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="pdf"><h3>Expediciones</h3><small>PDF</small><div class="actions"><a href="Expediciones.pdf" class="view" onclick="openModal(event,this.href)">Ver</a><a href="Expediciones.pdf" class="download" download>Descargar</a></div></div>
-<div class="card" data-type="pdf"><h3>Jornada Central</h3><small>PDF</small><div class="actions"><a href="JC.pdf" class="view" onclick="openModal(event,this.href)">Ver</a><a href="JC.pdf" class="download" download>Descargar</a></div></div>
-</div>
-
-<!-- Permisos -->
+    <div class="section">PDF Firmados</div>
+    <div class="card"><a href="21T.pdf">21 Turnos</a><div class="subtitle">Documento PDF</div></div>
+    <div class="card"><a href="18T.pdf">18 Turnos</a><div class="subtitle">Documento PDF</div></div>
+    <div class="card"><a href="15T.pdf">15 Turnos</a><div class="subtitle">Documento PDF</div></div>
+    <div class="card"><a href="10T.pdf">10 Turnos</a><div class="subtitle">Documento PDF</div></div>
+    <div class="card"><a href="Laboratorio.pdf">Laboratorio</a><div class="subtitle">Documento PDF</div></div>
+    <div class="card"><a href="Expediciones.pdf">Expediciones</a><div class="subtitle">Documento PDF</div></div>
+    <div class="card"><a href="JC.pdf">Jornada Central</a><div class="subtitle">Documento PDF</div></div>
 <div class="section">Permisos Convenio</div>
-<div class="grid">
-<div class="card" data-type="pdf"><h3>Permisos Convenio</h3><small>PDF</small><div class="actions"><a href="PermisosCC.pdf" class="view" onclick="openModal(event,this.href)">Ver</a><a href="PermisosCC.pdf" class="download" download>Descargar</a></div></div>
-</div>
+    <div class="card"><a href="PermisosCC.pdf">Permisos Convenio</a><div class="subtitle">Documento PDF</div></div>
 
-</div>
-
-<footer>
-© 2026 Aludium · Calendarios
-</footer>
-
-<div class="modal" id="modal">
-<span class="close" onclick="closeModal()">&times;</span>
-<div class="modal-content">
-<iframe id="viewer"></iframe>
-</div>
-</div>
-
-<script>
-function toggleDark(){ document.body.classList.toggle("dark"); }
-
-function openModal(e,url){
-  e.preventDefault();
-  document.getElementById("modal").style.display="flex";
-  document.getElementById("viewer").src=url;
-}
-
-function closeModal(){
-  document.getElementById("modal").style.display="none";
-  document.getElementById("viewer").src="";
-}
-
-document.getElementById("search").addEventListener("input",function(){
-  let value=this.value.toLowerCase();
-  document.querySelectorAll(".card").forEach(card=>{
-    card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
-  });
-});
-
-document.getElementById("filter").addEventListener("change",function(){
-  let type=this.value;
-  document.querySelectorAll(".card").forEach(card=>{
-    if(type==="all"){card.style.display="block"}
-    else{card.style.display=card.dataset.type===type?"block":"none";}
-  });
-});
-</script>
+  </div>
 
 </body>
 </html>
-
